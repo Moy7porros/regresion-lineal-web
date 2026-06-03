@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Predicción de Ventas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="contenedor">
+
+    <h1>Predicción de Ventas</h1>
+
+    <form action="/predecir" method="POST">
+
+        <input
+            type="number"
+            name="publicidad"
+            placeholder="Ingrese inversión en publicidad"
+            required
+        >
+
+        <button type="submit">
+            Predecir
+        </button>
+
+    </form>
+
+    {% if resultado %}
+    <div class="resultado">
+        Ventas estimadas: {{ resultado }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
